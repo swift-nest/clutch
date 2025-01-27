@@ -179,7 +179,7 @@ extension KnownSystemCalls: SystemCalls {
   }
 
   /// If ``KnownSystemCalls/passBuild``, create binary on `swift build ...`
-  func runProcess(_ path: String, args: [String]) async throws {
+  func runProcess(_ path: String, args: [String]) throws {
     runProcesses.append((path, args))
     // runProcess(path: ".../swift",
     // args: ["build", "--package-path", "/ESCF_HOME/git/Nest",

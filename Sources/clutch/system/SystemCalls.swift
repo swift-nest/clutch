@@ -9,7 +9,7 @@ public protocol SystemCalls {
   func printErr(_ message: String)
   func printOut(_ message: String)
   func readFile(_ path: String) async throws -> String
-  func runProcess(_ path: String, args: [String]) async throws
+  func runProcess(_ path: String, args: [String]) throws
   func writeFile(path: String, content: String) async throws
 }
 extension SystemCalls {

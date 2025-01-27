@@ -54,7 +54,7 @@ enum FoundationScript {
     return Dict.from(keys) { env[$0] }
   }
 
-  static func runProcess(_ path: String, args: [String]) async throws {
+  static func runProcess(_ path: String, args: [String]) throws {
     guard let url = fileUrl(path, checkExists: true) else {
       throw Err.noPath(path)
     }
@@ -62,6 +62,7 @@ enum FoundationScript {
     result.executableURL = url
     result.arguments = args
     try result.run()
+    result.waitUntilExit()
   }
 
   static func readFile(_ path: String) async throws -> String {

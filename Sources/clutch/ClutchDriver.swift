@@ -357,7 +357,7 @@ public struct ClutchDriver {
       if !swiftItem.status.isFile {
         throw makeErr.noFile(.swift, path: "", msg: "not on PATH?")
       }
-      try await build(
+      try build(
         nestDir: nest.filePath,
         product: peerMod.name,
         options: options,
@@ -397,7 +397,7 @@ public struct ClutchDriver {
     trace("Run: \(path) \(args)")
     let next = MakeErr.local.setting(agent: .peerRun, args: args)
     try await next.runAsyncTaskLocal {
-      try await sysCalls.runProcess(path, args: args)
+      try sysCalls.runProcess(path, args: args)
     }
   }
 
@@ -406,7 +406,7 @@ public struct ClutchDriver {
     product: String,
     options: PeerNest.BuildOptions,
     swift: NestItem
-  ) async throws {
+  ) throws {
     let d = nestDir
     var args = ["build", "--package-path", d.string, "--product", "\(product)"]
     args += options.args
@@ -416,8 +416,8 @@ public struct ClutchDriver {
       args: args
     )
     trace("Build: \(swift.fullPath) \(args)")
-    try await next.runAsyncTaskLocal {
-      try await sysCalls.runProcess(swift.fullPath, args: args)
+    try next.runAsTaskLocal {
+      try sysCalls.runProcess(swift.fullPath, args: args)
     }
   }
 

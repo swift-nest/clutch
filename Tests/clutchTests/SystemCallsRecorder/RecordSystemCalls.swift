@@ -203,8 +203,8 @@ extension RecordSystemCalls: SystemCalls {
     )
   }
 
-  func runProcess(_ path: String, args: [String]) async throws {
-    try await wrapThrowingAsync(
+  func runProcess(_ path: String, args: [String]) throws {
+    try wrapThrowing(
       (path, args),
       f: delegate.runProcess,
       makeRecord: Make.runProcess,

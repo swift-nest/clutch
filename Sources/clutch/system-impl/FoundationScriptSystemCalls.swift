@@ -30,8 +30,8 @@ struct FoundationScriptSystemCalls: SystemCalls {
     FS.now()
   }
 
-  func runProcess(_ path: String, args: [String]) async throws {
-    try await FS.runProcess(path, args: args)
+  func runProcess(_ path: String, args: [String]) throws {
+    try FS.runProcess(path, args: args)
   }
 
   func readFile(_ path: String) async throws -> String {

@@ -86,11 +86,11 @@ final class FoundationScriptTests: XCTestCase {
     }
 
     calls.printOut("\(prefix) Running bash")
-    try await calls.runProcess(bash, args: ["-c", "echo \"\(prefix) bash\""])
+    try calls.runProcess(bash, args: ["-c", "echo \"\(prefix) bash\""])
 
     if nil == err, !dirname.isEmpty, !dirname.hasPrefix(".") {
       calls.printOut("\(prefix): using bash to delete temp dir \(dirname)")
-      try await calls.runProcess(bash, args: ["-c", "rm -rf \"\(dirname)\""])
+      try calls.runProcess(bash, args: ["-c", "rm -rf \"\(dirname)\""])
     } else {
       calls.printOut("\(prefix): leaving temp dir \(dirname)")
     }
