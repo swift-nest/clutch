@@ -1,4 +1,4 @@
-# clutch 🪺 run Swift scripts from a nest of dependencies
+# clutch: 🪺 run Swift scripts from a nest of dependencies
 
 Swift scripting is easier using `clutch` to build and launch scripts when
 - scripts have dependencies, or
