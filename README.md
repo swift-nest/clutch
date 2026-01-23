@@ -1,5 +1,11 @@
 # clutch: 🪺 run Swift scripts from a nest of dependencies
+- [clutch from swift-nest](https://github.com/swift-nest/clutch)
 
+## Status: MVP
+- clutch script manager+runner is well-tested
+- clatch minimal runner works
+
+## Summary
 Swift scripting is easier using `clutch` to build and launch scripts when
 - scripts have dependencies, or
 - you want common code in a library, or
@@ -33,18 +39,18 @@ Assuming `~/git`, PATH has `~/bin` along with `swift` and `git`
 and [nests/simple/Nest](nests/simple/Nest))...
 
 ```
-# Build clutch and install to `~/bin` on `PATH` (for `/usr/bin/env`)
+ # Build clutch and install to `~/bin` on `PATH` (for `/usr/bin/env`)
 git clone https://github.com/swift-clutch/clutch.git
 cd clutch && swift build 
 cp .build/debug/clutch ~/bin
 
-# Create a sample nest package
+ # Create a sample nest package
 cp -rf nests/simple/Nest ~/git/Nest
   # or: mkdir ~/git/Nest && cd "$_" && swift package init --type library
 
-# Create a hello script (anywhere)
+ # Create a hello script (anywhere)
 cat > hello <<EOF
-#!/usr/bin/env clutch
+ #!/usr/bin/env clutch
 
 let name = CommandLine.arguments[1...].first ?? "World"
 print("Hello \(name)")
@@ -53,7 +59,7 @@ EOF
 chmod +x hello 
 ./hello friend    # builds, runs `~/git/Nest/Sources/hello/main.swift`
 
-# Use clutch directly to run or manage peers or nests
+ # Use clutch directly to run or manage peers or nests
 clutch hello      # run by name from anywhere (use `hello.{Nest}` if not default)
 
 clutch cat-hello  # output peer source (`clutch cat-hello > hi.swift`)
