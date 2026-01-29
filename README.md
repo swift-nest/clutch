@@ -1,9 +1,8 @@
 # clutch: 🪺 run Swift scripts from a nest of dependencies
-- [clutch from swift-nest](https://github.com/swift-nest/clutch)
 
 ## Status: MVP
-- clutch script manager+runner is well-tested
-- clatch minimal runner works
+- `clutch` script manager+runner tool is well-tested
+- `clatch` minimal runner tool works
 
 ## Summary
 Swift scripting is easier using `clutch` to build and launch scripts when
