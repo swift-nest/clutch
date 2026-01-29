@@ -32,7 +32,7 @@
 - Only current macOS tested
     - unable to build with 5.10 OS toolchains due to SDK issues
 - See main [Scenarios](Tests/clutchTests/Scenarios/ClutchCommandScenario.swift)
-- See [ClutchMainTests](Tests/clutchTests/ClutchMainTests.swift) for manual integration driver
+- See [ClutchMainTest](Tests/clutchTests/ClutchMainTest.swift) for manual integration driver
 
 #### Nest configuration and clutch modes
 - tracing: env [none, CLUTCH_LOG]
