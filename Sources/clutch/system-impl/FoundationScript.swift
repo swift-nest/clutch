@@ -5,6 +5,10 @@
 #else
 import Foundation
 #endif
+#if canImport(Subprocess) 
+import Subprocess
+import System // urk: SystemPackage
+#endif
 
 import enum MinSys.MinStdio
 
@@ -57,12 +61,71 @@ enum FoundationScript {
     guard let url = fileUrl(path, checkExists: true) else {
       throw Err.noPath(path)
     }
+    #if canImport(Subprocess)
+    func fd(out: Bool) -> FileDescriptorOutput {
+      .fileDescriptor(
+        out ? .standardOutput : .standardError,
+        closeAfterSpawningProcess: false)
+    }
+    let result = try await Subprocess.run(
+      .path(FilePath(path)),
+      arguments: Arguments(args),
+      output: .standardOutput,
+      error: .standardError
+    ) { _ in }
+    
+    let (thrown, code) = switch result.terminationStatus {
+      case let .exited(code): (false, code)
+      case let .unhandledException(code): (true, code)
+    }
+    if thrown || 0 != code {
+      throw Err.invalidExit(path, code: Int(code), thrown: thrown)
+    }
+    #else
     let result = Foundation.Process()
     result.executableURL = url
     result.arguments = args
     try result.run()
     result.waitUntilExit()
+    #endif
   }
+
+  #if canImport(Subprocess)
+  static func runProcessCaptureStreams(
+    _ path: String,
+    args: [String],
+    limit: Int = 4096
+  ) async throws -> (stdout: String, stderr: String) {
+    let result = try await Subprocess.run(
+      .path(FilePath(path)),
+      arguments: Arguments(args),
+      output: StringOutput.string(limit: limit),
+      error: StringOutput.string(limit: limit)
+    )
+    let stdout = result.standardOutput ?? ""
+    let stderr = result.standardError ?? ""
+    let (thrown, code) = switch result.terminationStatus {
+      case let .exited(code): (false, code)
+      case let .unhandledException(code): (true, code)
+    }
+    if thrown || 0 != code {
+      throw Err.invalidExitWithOutput(
+        path,
+        code: Int(code),
+        thrown: thrown,
+        output: stdout,
+        error: stderr
+      )
+    }
+    return (stdout, stderr)
+  }
+  private static func runProcessFd(out: Bool) -> FileDescriptorOutput {
+    out ? .standardOutput : .standardError // already false to close-after
+//    .fileDescriptor(
+//      out ? .standardOutput : .standardError,
+//      closeAfterSpawningProcess: false)
+  }
+  #endif
 
   static func readFile(_ path: String) async throws -> String {
     guard let url = fileUrl(path) else {
@@ -134,6 +197,13 @@ enum FoundationScript {
     case noUrl(_ path: String)
     case noPath(_ tool: String)
     case notOnPath(_ tool: String)
+    case invalidExit(_ tool: String, code: Int, thrown: Bool)
+    case invalidExitWithOutput(
+      _ tool: String,
+      code: Int,
+      thrown: Bool,
+      output: String,
+      error: String)
   }
 }
 

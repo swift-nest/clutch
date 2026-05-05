@@ -5,6 +5,9 @@ import PackageDescription
 let name = "clutch"
 let clatch = "clatch"
 let clutchArgParser = "ClutchAP"
+let subprocessPackage = "swift-subprocess"
+let subprocessProduct = "Subprocess"
+
 
 func apple(
   _ package: String,
@@ -30,6 +33,7 @@ let package = Package(
     apple("swift-atomics", "1.2.0"),
     apple("swift-system", "1.4.0"),
     apple("swift-argument-parser", "1.5.0"),
+    //.package(path: "../\(subprocessPackage)")
   ],
   targets: [
     .target(
@@ -50,7 +54,10 @@ let package = Package(
     ),
     .target(
       name: "\(name)Lib",
-      dependencies: [.target(name: minSys)],
+      dependencies: [
+        .target(name: minSys),
+        //.product(name: subprocessProduct, package: subprocessPackage),
+      ],
       path: "Sources/\(name)"
     ),
     .executableTarget(
