@@ -24,9 +24,9 @@ let package = Package(
     .executable(name: clutchArgParser, targets: [clutchArgParser]),
   ],
   dependencies: [
-    apple("swift-atomics", "1.2.0"),
-    apple("swift-system", "1.4.0"),
-    apple("swift-argument-parser", "1.5.0"),
+    apple("swift-atomics", "1.3.1"),
+    apple("swift-system", "1.8.0"),
+    apple("swift-argument-parser", "1.8.2"),
   ],
   targets: [
     .target(
